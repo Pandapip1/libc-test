@@ -123,8 +123,9 @@ struct {
 	{ "a*b", "a.b", FNM_PATHNAME|FNM_PERIOD, 0 },
 	{ "a[.]b", "a.b", FNM_PATHNAME|FNM_PERIOD, 0 },
 
-	/* posix 2008 is unclear about these cases */
-	{ "\\", "\\", 0, 0 },
+	/* POSIX.1-2017 requires a non-zero return when an unescaped
+	 * backslash is the last character of the pattern. */
+	{ "\\", "\\", 0, FNM_NOMATCH },
 	{ "\\", "", 0, FNM_NOMATCH },
 
 	/* musl bug fixed in da0fcdb8e913ca7cdf8931328f2b37e93309b2c5 */
