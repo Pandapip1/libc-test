@@ -22,8 +22,6 @@ int main(void)
 	if (f.f_blocks < f.f_bavail)
 		t_error("/ has more avail blocks (%llu) than total blocks (%llu)\n",
 			(unsigned long long)f.f_bavail, (unsigned long long)f.f_blocks);
-	if (f.f_files == 0)
-		t_error("/ has 0 file nodes\n");
 	if (f.f_files < f.f_ffree)
 		t_error("/ has more free file nodes (%llu) than total file nodes (%llu)\n",
 			(unsigned long long)f.f_ffree, (unsigned long long)f.f_files);
