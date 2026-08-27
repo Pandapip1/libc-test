@@ -10,7 +10,10 @@ int main(void)
 	regex_t r;
 	int n;
 
-	setlocale(LC_CTYPE, "C.UTF-8");
+	/* The assertion is meaningful only when the requested multibyte
+	 * locale exists.  POSIX permits setlocale() to reject it. */
+	if (!setlocale(LC_CTYPE, "C.UTF-8"))
+		return 0;
 
 	// illegal sequence (not U+00FC)
 	n = regcomp(&r, "\\\xfc", 0);
