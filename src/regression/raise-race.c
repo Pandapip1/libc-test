@@ -38,11 +38,11 @@ static void *start(void *arg)
 	}
 	if (c0 != 1000)
 		t_error("lost signals: got %d, wanted 1000 (ischild %d forks %d)\n", c0, child, c1);
-	if (child)
-		_exit(t_status);
 
 	/* make sure we got all pthread_kills, then wait the forked children */
-	while (c1 < 100);
+	while (c1 < 100 && !child);
+	if (child)
+		_exit(t_status);
 	for (i = 0; i < 100; i++) {
 		r = wait(&s);
 		if (r == -1)
